@@ -83,7 +83,7 @@ The icon is a regular [LibDBIcon](https://www.curseforge.com/wow/addons/libdbico
 | `/jumps stats` | Print your numbers to chat |
 | `/jumps minimap` | Show/hide the minimap icon |
 | `/jumps announce` | Toggle milestone announcements in group chat |
-| `/jumps delete Name-Realm` | Delete a character's data (your current character is reset instead) |
+| `/jumps delete Name Surname` | Delete a character's data (your current character is reset instead) |
 
 ## Languages
 

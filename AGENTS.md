@@ -15,7 +15,7 @@ WoW addon `JumpStatistics` (shown as "Jump Statistics"): counts the player's jum
 - `Libs/`: embedded, unmodified copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, loaded from the `.toc`. To update them, copy newer versions from another installed addon.
 - `README.md`: user documentation, keep it in sync with features and commands
 
-Data layout: `JumpStatisticsDB.chars["Name-Realm"] = { total, hours = { [floor(time() / 3600)] = count }, name, realm, class }`. All views are aggregated from the hourly buckets, so changing views never needs a data migration.
+Data layout: `JumpStatisticsDB.chars["Name Surname"] = { total, hours = { [floor(time() / 3600)] = count }, name, surname, class }` (WoW Forever has regional unique names, `GetRealmName()` is empty; on clients with realms the key is `"Name-Realm"` and `realm` is stored instead of `surname`). All views are aggregated from the hourly buckets, so changing views never needs a data migration.
 
 When adding a user-facing string, add the key to the English base table and to every locale in `Locales.lua`. Character milestones go to party/raid chat; account milestones (all characters) are shown locally only.
 

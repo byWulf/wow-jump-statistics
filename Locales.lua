@@ -57,7 +57,7 @@ local L = {
 
     CHAR_RESET = "Data of %s reset.",
     CHAR_DELETED = "Data of %s deleted.",
-    CHAR_NOT_FOUND = "No character \"%s\" found. Format: Name-Realm",
+    CHAR_NOT_FOUND = "No character \"%s\" found. Format: Name Surname (or Name-Realm)",
     MINIMAP_HIDDEN = "Minimap icon hidden.",
     MINIMAP_SHOWN = "Minimap icon shown.",
     ANNOUNCE = "Milestones in group chat: %s",
@@ -70,7 +70,7 @@ local L = {
         "  /jumps stats - print your numbers to chat",
         "  /jumps minimap - show/hide the minimap icon",
         "  /jumps announce - milestones in group chat on/off",
-        "  /jumps delete Name-Realm - delete a character's data",
+        "  /jumps delete Name Surname - delete a character's data",
     },
 }
 
@@ -136,7 +136,7 @@ locales.deDE = {
 
     CHAR_RESET = "Daten von %s zurückgesetzt.",
     CHAR_DELETED = "Daten von %s gelöscht.",
-    CHAR_NOT_FOUND = "Kein Charakter \"%s\" gefunden. Format: Name-Realm",
+    CHAR_NOT_FOUND = "Kein Charakter \"%s\" gefunden. Format: Vorname Nachname (oder Name-Realm)",
     MINIMAP_HIDDEN = "Minimap-Symbol ausgeblendet.",
     MINIMAP_SHOWN = "Minimap-Symbol eingeblendet.",
     ANNOUNCE = "Meilensteine im Gruppenchat: %s",
@@ -149,7 +149,7 @@ locales.deDE = {
         "  /jumps stats - Zahlen im Chat ausgeben",
         "  /jumps minimap - Minimap-Symbol ein/aus",
         "  /jumps ansage - Meilensteine im Gruppenchat an/aus",
-        "  /jumps delete Name-Realm - Daten eines Charakters löschen",
+        "  /jumps delete Vorname Nachname - Daten eines Charakters löschen",
     },
 }
 

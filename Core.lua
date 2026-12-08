@@ -40,7 +40,16 @@ function ns.AccountTotal()
 end
 
 function ns.CharDisplayName(key, c)
-    local name = c and c.name and (c.name .. " - " .. (c.realm or "?")) or key
+    local name = key
+    if c and c.name then
+        if c.surname then
+            name = c.name .. " " .. c.surname
+        elseif c.realm and c.realm ~= "" then
+            name = c.name .. " - " .. c.realm
+        else
+            name = c.name
+        end
+    end
     local color = c and c.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.class]
     if color then
         return string.format("|cff%02x%02x%02x%s|r", floor(color.r * 255), floor(color.g * 255), floor(color.b * 255), name)
@@ -52,7 +61,8 @@ end
 -- Saved data
 ---------------------------------------------------------------------------
 
--- JumpStatisticsDB.chars["Name-Realm"] = { total, hours = { [hour since epoch] = count }, name, realm, class }
+-- JumpStatisticsDB.chars["Name Surname"] = { total, hours = { [hour since epoch] = count }, name, surname, class }
+-- (clients with realms: key "Name-Realm", realm instead of surname)
 local function InitDB()
     JumpStatisticsDB = JumpStatisticsDB or {}
     local db = JumpStatisticsDB
@@ -66,14 +76,45 @@ local function InitDB()
     ns.db = db
 end
 
+-- Adds the jumps of chars[fromKey] to chars[toKey] and removes fromKey.
+local function MergeChar(fromKey, toKey)
+    local chars = ns.db.chars
+    local from, to = chars[fromKey], chars[toKey]
+    if not from or not to or from == to then return end
+    to.total = (to.total or 0) + (from.total or 0)
+    for h, n in pairs(from.hours or {}) do
+        to.hours[h] = (to.hours[h] or 0) + n
+    end
+    chars[fromKey] = nil
+    if ns.db.view.char == fromKey then ns.db.view.char = toKey end
+end
+
+-- WoW Forever has regional unique names (first name + surname) instead of realms, and
+-- GetRealmName() is empty there. Characters are then stored as "Name Surname".
 local function InitChar()
-    local name, realm = UnitName("player"), GetRealmName()
-    local key = name .. "-" .. realm
+    local key, name, surname, realm
+    if RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled() then
+        name, surname = UnitNameUnmodified("player")
+        key = name .. " " .. surname
+    else
+        name, realm = UnitName("player"), GetRealmName()
+        key = name .. "-" .. realm
+    end
     local c = ns.db.chars[key] or { total = 0, hours = {} }
-    c.name, c.realm = name, realm
+    c.name, c.surname, c.realm = name, surname, realm
     c.class = select(2, UnitClass("player"))
     ns.db.chars[key] = c
     ns.charKey, ns.char = key, c
+
+    -- Move this character's entries from before the switch to surnames ("Name-Realm", and
+    -- "Name-" from when the realm was already empty) into the new entry.
+    if surname then
+        local old = {}
+        for k, oc in pairs(ns.db.chars) do
+            if k ~= key and oc.name == name and not oc.surname then old[#old + 1] = k end
+        end
+        for _, k in ipairs(old) do MergeChar(k, key) end
+    end
 end
 
 ---------------------------------------------------------------------------
